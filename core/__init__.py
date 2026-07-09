@@ -1,0 +1,3 @@
+# Lazy imports only — do not import heavy modules here.
+# Import directly from submodules: from core.extractor import ...
+
