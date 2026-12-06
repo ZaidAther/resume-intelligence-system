@@ -19,7 +19,6 @@ def get_embedding_model():
 
 def embed_texts(texts):
     """Return L2-normalised embeddings for a list of texts."""
-    import numpy as np
     import faiss
     model = get_embedding_model()
     embeddings = model.encode(texts, convert_to_numpy=True, show_progress_bar=False)

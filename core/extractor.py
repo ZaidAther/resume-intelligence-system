@@ -4,7 +4,6 @@ Handles PDF text extraction and spaCy-based NER for resumes and job descriptions
 """
 
 import re
-from pathlib import Path
 
 
 SKILL_KEYWORDS = [

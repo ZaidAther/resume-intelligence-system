@@ -18,7 +18,7 @@ st.set_page_config(
 from ui.components import (
     inject_global_css, label, divider,
     pipeline_step, score_ring_html, dimension_bars_html,
-    skill_chip, skills_panel_html, verdict_card_html,
+    skills_panel_html, verdict_card_html,
     strengths_gaps_html, profile_card_html, history_card_html,
 )
 inject_global_css()

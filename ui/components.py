@@ -352,7 +352,7 @@ def card_close() -> str:
 
 def pipeline_step(num: int, title: str, detail: str, done: bool = False):
     if done:
-        num_html = f'''<div style="width:24px;height:24px;border-radius:50%;flex-shrink:0;
+        num_html = '''<div style="width:24px;height:24px;border-radius:50%;flex-shrink:0;
 background:rgba(245,200,66,0.12);border:1.5px solid rgba(245,200,66,0.4);
 display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);
 animation:pulse 2.5s infinite;">✓</div>'''
@@ -489,7 +489,7 @@ def skills_panel_html(title: str, icon: str, items: list, status: str, color: st
     chips = "".join(skill_chip(
         item["job_skill"] if isinstance(item, dict) else item, status
     ) for item in items)
-    empty = f'<span style="font-family:IBM Plex Mono,monospace;font-size:11px;color:var(--text-dim);font-style:italic;">None detected</span>'
+    empty = '<span style="font-family:IBM Plex Mono,monospace;font-size:11px;color:var(--text-dim);font-style:italic;">None detected</span>'
     count_bg = f"rgba({','.join(str(int(color.lstrip('#')[i:i+2],16)) for i in (0,2,4))},0.12)" if color.startswith('#') else "rgba(255,255,255,0.05)"
     return f'''<div class="{ani}" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);
 border-radius:var(--radius-lg);padding:1.4rem 1.6rem;height:100%;
@@ -556,8 +556,8 @@ padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
 color:var(--text-secondary);line-height:1.55;">{text}</span>
 </div>'''
 
-    s_rows = "".join(row(s, "#2DD4BF", "◆") for s in strengths) or f'<div style="color:var(--text-dim);font-size:12px;font-family:IBM Plex Mono,monospace;">None identified</div>'
-    g_rows = "".join(row(g, "#FB7185", "◆") for g in gaps)       or f'<div style="color:var(--text-dim);font-size:12px;font-family:IBM Plex Mono,monospace;">None identified</div>'
+    s_rows = "".join(row(s, "#2DD4BF", "◆") for s in strengths) or '<div style="color:var(--text-dim);font-size:12px;font-family:IBM Plex Mono,monospace;">None identified</div>'
+    g_rows = "".join(row(g, "#FB7185", "◆") for g in gaps)       or '<div style="color:var(--text-dim);font-size:12px;font-family:IBM Plex Mono,monospace;">None identified</div>'
 
     return f'''<div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);
 border-radius:var(--radius-lg);padding:1.5rem 1.6rem;">

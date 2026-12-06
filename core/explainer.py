@@ -4,7 +4,6 @@ Generates natural-language explanations for match results.
 Uses OpenAI if API key is set, otherwise falls back to rule-based templates.
 """
 
-import os
 import json
 
 
