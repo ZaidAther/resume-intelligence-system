@@ -1,5 +1,12 @@
 # 🧠 Resume Intelligence System
 
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![spaCy](https://img.shields.io/badge/NLP-spaCy-09A3D5)
+![FAISS](https://img.shields.io/badge/vectors-FAISS-0467DF)
+![Sentence Transformers](https://img.shields.io/badge/embeddings-sentence--transformers-yellow)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 > **Hybrid NLP + RAG semantic resume-job matching with explainable AI scoring**
 
 A production-grade Streamlit application that extracts structured data from resumes and job descriptions, computes semantic match scores using vector embeddings, and generates natural-language explanations — going far beyond simple keyword matching.
