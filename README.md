@@ -6,6 +6,7 @@
 ![Sentence Transformers](https://img.shields.io/badge/embeddings-sentence--transformers-yellow)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![CI](https://github.com/ZaidAther/resume-intelligence-system/actions/workflows/ci.yml/badge.svg)](https://github.com/ZaidAther/resume-intelligence-system/actions/workflows/ci.yml)
 
 > **Hybrid NLP + RAG semantic resume-job matching with explainable AI scoring**
 
@@ -165,6 +166,17 @@ Results can be exported as a structured **JSON report** from the Results page, c
 - Dimension scores
 - Matched / partial / gap skill lists
 - Full AI explanation and recommendation
+
+---
+
+## 🧪 Tests
+
+27 unit tests cover skill, experience and education extraction, dimension scoring and the rule-based explainer. Embeddings are faked, so no model downloads are needed:
+
+```bash
+pip install pytest
+pytest -q
+```
 
 ---
 

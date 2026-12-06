@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Extraction, scoring and explanation logic is tested with faked embeddings:
+      # no spaCy model, sentence-transformers or FAISS download needed.
+      - run: pip install pytest ruff
+      - run: ruff check --select E9,F .
+      - run: pytest -q

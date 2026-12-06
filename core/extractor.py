@@ -54,7 +54,8 @@ def extract_skills(text: str) -> list[str]:
     text_lower = text.lower()
     found = []
     for skill in SKILL_KEYWORDS:
-        pattern = r'\b' + re.escape(skill) + r'\b'
+        # Lookarounds instead of \b: \b fails after symbols, so "c++" and "c#" could never match.
+        pattern = r'(?<![\w+#])' + re.escape(skill) + r'(?![\w+#])'
         if re.search(pattern, text_lower):
             found.append(skill)
     return list(dict.fromkeys(found))
@@ -134,25 +135,31 @@ def _fallback_experience(text: str) -> list[dict]:
     return []
 
 
+# Whole-word degree patterns. Plain substrings caused false hits such as "will be responsible"
+# (matched "be ") or "mastered Python" (matched "master").
+_DEGREE_RE = re.compile(
+    r"\b(ph\.?\s?d|doctorate|master'?s?|m\.?\s?sc|mba|bachelor'?s?|b\.?\s?sc|b\.s\.|b\.?\s?eng|b\.?\s?tech|associate(?:'s)? (?:degree|of))(?![\w])",
+    re.IGNORECASE,
+)
+# Short degree codes: upper case only (so the verb "be" never matches), and M.S./M.A. only with
+# dots (so "MS Excel" never matches).
+_DEGREE_CODE_RE = re.compile(r"\b(?:B\.?E|B\.?A)\b|\bM\.[SA]\.")
+
+
 def extract_education(text: str) -> list[dict]:
     """Extract education entries."""
-    degrees = ['phd', 'ph.d', 'doctorate', 'master', 'msc', 'm.sc', 'mba', 'bachelor',
-               'bsc', 'b.sc', 'b.s.', 'b.eng', 'b.tech', 'be ', 'ba ', 'associate']
     results = []
     lines = text.split('\n')
     for i, line in enumerate(lines):
-        ll = line.lower()
-        for deg in degrees:
-            if deg in ll:
-                year_match = re.search(r'20\d{2}|19\d{2}', line)
-                year = year_match.group() if year_match else ""
-                uni_line = lines[i+1].strip() if i+1 < len(lines) else ""
-                results.append({
-                    "degree": line.strip()[:80],
-                    "institution": uni_line[:60] if len(uni_line) < 80 else "",
-                    "year": year,
-                })
-                break
+        if _DEGREE_RE.search(line) or _DEGREE_CODE_RE.search(line):
+            year_match = re.search(r'20\d{2}|19\d{2}', line)
+            year = year_match.group() if year_match else ""
+            uni_line = lines[i+1].strip() if i+1 < len(lines) else ""
+            results.append({
+                "degree": line.strip()[:80],
+                "institution": uni_line[:60] if len(uni_line) < 80 else "",
+                "year": year,
+            })
     return results[:3]
 
 

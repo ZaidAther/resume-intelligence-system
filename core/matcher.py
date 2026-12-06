@@ -39,13 +39,13 @@ def match_skills(candidate_skills, job_skills, threshold_match=0.82, threshold_p
     For each job skill, find best matching candidate skill via semantic similarity.
     Returns categorised skills and a normalised score.
     """
-    import faiss
-    import numpy as np
-
     if not job_skills:
         return {"matched": [], "partial": [], "gaps": [], "score": 0.0}
     if not candidate_skills:
         return {"matched": [], "partial": [], "gaps": [{"job_skill": s, "score": 0.0} for s in job_skills], "score": 0.0}
+
+    import faiss  # heavy imports only once there is real work to do
+    import numpy as np
 
     job_embs  = embed_texts(job_skills)
     cand_embs = embed_texts(candidate_skills)
